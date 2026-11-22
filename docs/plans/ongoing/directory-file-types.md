@@ -1,9 +1,8 @@
 # Remove scripts/validate.py before the next release
 
 **Priority:** high — the next version of Plans Lifecycle will be refused by Anthropic's plugin directory while the repo holds a script
-**Landed:** PR #1 open (33ee0b6): `validate.py` removed, its checks moved into `validate.yml` with a file-type and `#!` check, rule added to AGENTS.md; CI green
-**Gate:** blocked:Álvaro merges PR #1
-**Next:** after the merge it ships with the next content release (version bump there), then the directory resubmission. `.gitkeep` files and the two skills symlinks are fine: agent-record 3efaabc carries both and passed every automatic check on 2026-11-11. The Claude CLI stays unpinned in CI so CI tracks the directory's current checks
+**Gate:** none
+**Next:** check the two Acceptance points on `main` and retire this plan. PR #1 merged on 2026-11-21 (`02d04d8`; the change is `33ee0b6`): `validate.py` removed, its checks moved into `validate.yml` with a file-type and `#!` check, rule added to AGENTS.md, CI green. The change reaches the directory with the next content release (version bump there) and the resubmission, which are Álvaro's. `.gitkeep` files and the two skills symlinks are fine: agent-record 3efaabc carries both and passed every automatic check on 2026-11-11. The Claude CLI stays unpinned in CI so CI tracks the directory's current checks
 
 **Goal:** Keep Plans Lifecycle publishable in Anthropic's plugin directory. The live 3.0.0
 (`ae42355`) is unaffected; the rule applies to every new version.

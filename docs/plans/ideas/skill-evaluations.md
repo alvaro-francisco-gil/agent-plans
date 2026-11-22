@@ -4,8 +4,8 @@
 
 ## Goal
 
-Prove with Claude Code's plugin evaluation runner that the skills fire when they should and change what the
-agent does, compared with a run without the plugin.
+Prove with Claude Code's plugin evaluation runner (`claude plugin eval`) that the skill fires when it should
+and changes what the agent does, compared with a run without the plugin.
 
 ## Context
 

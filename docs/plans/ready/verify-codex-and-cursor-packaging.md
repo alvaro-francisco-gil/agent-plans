@@ -17,8 +17,8 @@ Only the Claude Code path has been exercised end to end: clean clone → marketp
 copy.
 
 The other three manifests were written by copying the shape superpowers uses — a real
-published plugin, so it is good evidence, but it is not verification. `scripts/validate.py`
-checks they are valid JSON with a name, a description and a matching version. Nothing has
+published plugin, so it is good evidence, but it is not verification. CI
+(`.github/workflows/validate.yml`) checks they are valid JSON with a matching version. Nothing has
 confirmed that either tool reads `"skills": "./skills/"` the way Claude Code reads its own
 manifest, or that a `SKILL.md` written for Claude loads unmodified elsewhere.
 
@@ -41,7 +41,8 @@ than leave it implied.
 - `.cursor-plugin/plugin.json` — verify, correct if the schema differs
 - `gemini-extension.json` + `GEMINI.md` — verify the `@`-include resolves
 - `README.md` — narrow the platform claim for anything that does not work
-- `scripts/validate.py` — extend if a platform needs a structural check we can automate
+- `.github/workflows/validate.yml` — add a step of a line or two if a platform needs a
+  structural check we can automate (no script: AGENTS.md § Allowed file types)
 
 ## Tasks
 
@@ -68,7 +69,7 @@ than leave it implied.
 
 ### Close out
 - [ ] Narrow the README for any platform that does not work
-- [ ] Add whatever structural check `validate.py` can automate
+- [ ] Add whatever structural check a `validate.yml` step can automate
 - [ ] Note in the README which platforms are tested and which are inferred
 
 ## Out of scope
