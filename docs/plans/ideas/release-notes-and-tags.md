@@ -37,7 +37,7 @@ As of `02d04d8` (2026-11-21):
   what an adopter will see agents do differently, and what to do in a repo that already
   has plans (for 2.0.0, a pointer to "Migrating from v1" in the skill). Backfilled from git
   for 2.0.0, 2.0.1, 2.1.0, 2.1.1 and 3.0.0; the 1.0.x versions get one line.
-- **`AGENTS.md` § Releasing** gains two steps: the commit that bumps the version adds the
+- **`CONTRIBUTING.md` § Releasing** gains two steps: the commit that bumps the version adds the
   changelog entry, and once it is the tip of `main` the release is tagged with
   `claude plugin tag --push` (it tags `HEAD`).
 - **`README.md`**: the "v3" and "v2" bullets leave "Conventions worth knowing" and § Versioning
@@ -45,7 +45,7 @@ As of `02d04d8` (2026-11-21):
 - Tags start with the next release. Past versions are not tagged.
 
 `docs/plans/ready/release-reaches-installed-users.md` edits the same two sections
-(`AGENTS.md` § Releasing, README § Versioning); it builds first.
+(`CONTRIBUTING.md` § Releasing, README § Versioning); it builds first.
 
 **Alternatives considered:**
 - GitHub Releases. Lost as the first step: it is one more manual step per release or a
@@ -64,7 +64,7 @@ top entry names the same version as the manifests.
 
 As of 2026-11-21:
 - `CHANGELOG.md` (new)
-- `AGENTS.md`: § Releasing
+- `CONTRIBUTING.md`: § Releasing
 - `README.md`: § "Conventions worth knowing before you adopt it", § Versioning, § Troubleshooting
 
 ## Approval

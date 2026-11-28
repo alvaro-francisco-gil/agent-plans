@@ -27,7 +27,7 @@ as they were.
 The same leftover is repeated outside the skill:
 
 - `README.md` § Layering: "whether a priority label is required".
-- `AGENTS.md` § Per-repo policy: "The skill defers these to the adopting repo", then
+- `CONTRIBUTING.md` § Per-repo policy: "The skill defers these to the adopting repo", then
   "Priority label: required."
 
 What already treats it as part of every plan: `docs/decisions/metadata-block-and-derived-state.md`
@@ -46,7 +46,7 @@ Recommended: **required by the convention.**
   change its example to something that is still optional, such as `ongoing/soak/` or
   `Landed`.
 - `README.md` § Layering: drop the same phrase.
-- `AGENTS.md` § Per-repo policy: remove the "Priority label: required" bullet, since it is
+- `CONTRIBUTING.md` § Per-repo policy: remove the "Priority label: required" bullet, since it is
   no longer an answer to a question the skill asks.
 - The skill's text changes, so the version is bumped in the same commit in every manifest
   that carries one.
@@ -62,7 +62,7 @@ and "Migrating from v1" already says "`Priority` stays".
 - Leave both. Lost: an agent that reads the anti-pattern last will skip the field in a repo
   that has no policy section, which is every repo on its first day.
 
-**Testing strategy:** the AGENTS.md definition of verified: install the new version in a
+**Testing strategy:** the CONTRIBUTING.md definition of verified: install the new version in a
 clean repo with no policy section, ask for an idea to be written down, and see the file
 carry a `Priority` line. Then promote a plan that lacks one to `ready/` and see the agent
 set it, not skip it as "a convention the repo never adopted". (The skill's survey section
@@ -74,7 +74,7 @@ survey flagging it is not something this change produces.)
 As of 2026-11-21:
 - `skills/managing-plans-lifecycle/SKILL.md`: the Layering note, the last anti-pattern
 - `README.md`: § Layering
-- `AGENTS.md`: § Per-repo policy
+- `CONTRIBUTING.md`: § Per-repo policy
 - `.claude-plugin/plugin.json`, `.codex-plugin/plugin.json`, `.cursor-plugin/plugin.json`,
   `gemini-extension.json`: the version
 
@@ -83,7 +83,7 @@ As of 2026-11-21:
 **Needs your yes** — is `Priority` required on every plan by the convention itself?
 Recommended answer: yes, because v2 already made it required in the table, in "Creating a
 new plan" and in `ideas/` → `ready/`, and only two sentences from v1 in the skill (repeated
-in the README and in this repo's `AGENTS.md`) still say otherwise.
+in the README and in this repo's `CONTRIBUTING.md`) still say otherwise.
 
 ## Out of scope
 

@@ -9,7 +9,7 @@
 
 As of `02d04d8` (2026-11-21):
 
-- `AGENTS.md` says "This repo uses the convention it ships" and requires a priority on
+- `CONTRIBUTING.md` says "This repo uses the convention it ships" and requires a priority on
   every file under `docs/plans/`.
 - `.github/workflows/validate.yml` has five steps: manifests are valid JSON, versions
   agree, the skill's frontmatter parses, only allowed file types are tracked, and
@@ -18,7 +18,7 @@ As of `02d04d8` (2026-11-21):
 - `docs/plans/ongoing/directory-file-types.md` carries a `**Landed:**` line whose value is
   a sentence ("PR #1 open (33ee0b6): …"). The skill allows only
   `none | dev | beta | prod | n/a`, and only in a repo that declares `Landed` with a line
-  that is exactly `<!-- plans:landed -->`. This repo has no such line, and AGENTS.md says
+  that is exactly `<!-- plans:landed -->`. This repo has no such line, and CONTRIBUTING.md says
   nothing here deploys. The line arrived as `**Landed:** none` in `ed17fac` (docs(plans):
   directory-file-types starts) and became the sentence in `a9ef010` (docs(plans):
   directory-file-types is built, waiting on PR #1). CI passed on both.
@@ -37,14 +37,14 @@ published". That check covers the skill and the manifests, and nothing covers th
 ## Design
 
 Add steps to `validate.yml`, each a line or two on `awk` and `grep`, which the runner
-already has. The rule in AGENTS.md § Allowed file types holds: no script enters the repo.
+already has. The rule in CONTRIBUTING.md § Allowed file types holds: no script enters the repo.
 
 1. **Every plan has a valid `Priority`.** For each `docs/plans/*/*.md`, read only the lines
    between the title and the first `## ` and require one `**Priority:**` line whose value
    starts with `high`, `medium` or `low`.
 2. **Every `ongoing/` plan has `Gate` and `Next`** in the same span.
 3. **No hand-written state and no undeclared key.** Fail on `**Updated:**`, `**Stage:**` or
-   `**Status:**` in that span, and on `**Landed:**` unless `AGENTS.md` holds the
+   `**Status:**` in that span, and on `**Landed:**` unless `CONTRIBUTING.md` holds the
    `<!-- plans:landed -->` line.
 4. **No date-prefixed plan file.** Fail on a name under `docs/plans/` that starts with
    four digits and a dash.
@@ -57,7 +57,7 @@ Illustrative shape of step 1, not final:
     for f in docs/plans/*/*.md; do awk 'NR>1 && /^## /{exit} /^\*\*Priority:\*\* (high|medium|low)( |$)/{ok=1} END{exit !ok}' "$f" || { echo "::error file=$f::no valid Priority in the metadata block"; exit 1; }; done
 ```
 
-`AGENTS.md` § Per-repo policy gains one line saying CI enforces the block.
+`CONTRIBUTING.md` § Per-repo policy gains one line saying CI enforces the block.
 
 `docs/plans/ongoing/directory-file-types.md` must lose its `Landed` line, or be retired,
 before step 3 lands, or the first run fails on it.
@@ -70,7 +70,7 @@ before step 3 lands, or the first run fails on it.
   does not hold.
 - Rely on the workspace scanner on the author's machine. Lost: it runs only there, after
   the commit is on `main`, and a public contributor never sees it.
-- One long step that checks everything. Lost: AGENTS.md calls a long program inside the
+- One long step that checks everything. Lost: CONTRIBUTING.md calls a long program inside the
   YAML "the same script by another name".
 
 **Testing strategy:** on the PR branch, push one commit that breaks each rule in a scratch
@@ -81,7 +81,7 @@ and see each step fail with its own message; remove the scratch plan before merg
 
 As of 2026-11-21:
 - `.github/workflows/validate.yml`
-- `AGENTS.md`: § Per-repo policy
+- `CONTRIBUTING.md`: § Per-repo policy
 
 ## Approval
 

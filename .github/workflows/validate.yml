@@ -2,7 +2,7 @@ name: validate
 
 # Each check is a line or two on tools the runner already has (jq, yq, git) plus the
 # Claude Code CLI. No script lives in the repo: Anthropic's plugin directory refuses any
-# file that is not Markdown, text, JSON, YAML or an allowed image (see AGENTS.md).
+# file that is not Markdown, text, JSON, YAML or an allowed image (see CONTRIBUTING.md).
 
 on:
   push:
@@ -33,6 +33,9 @@ jobs:
         run: |
           git ls-files -s | awk '$1 != "120000" { print $4 }' | grep -Ev '\.(md|txt|json|ya?ml|png|jpe?g|gif|webp|ico)$|(^|/)(LICENSE|\.gitignore|\.gitkeep)$' && { echo "::error::file type the plugin directory refuses (see above)"; exit 1; }
           for f in $(git ls-files); do [ -f "$f" ] && [ ! -L "$f" ] && [ "$(head -c2 "$f")" = '#!' ] && { echo "::error file=$f::starts with #!"; exit 1; }; done; true
+
+      - name: No AGENTS.md, CLAUDE.md, CLAUDE.local.md or .claude/{rules,skills,commands,agents}
+        run: "! git ls-files | grep -iE '(^|/)(agents|claude|claude\\.local)\\.md$|(^|/)\\.claude/(rules|skills|commands|agents)(/|$)'"
 
       - name: No tracked symlinks
         run: "! git ls-files -s | grep ^120000"

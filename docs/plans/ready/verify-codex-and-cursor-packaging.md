@@ -42,7 +42,7 @@ than leave it implied.
 - `gemini-extension.json` + `GEMINI.md` — verify the `@`-include resolves
 - `README.md` — narrow the platform claim for anything that does not work
 - `.github/workflows/validate.yml` — add a step of a line or two if a platform needs a
-  structural check we can automate (no script: AGENTS.md § Allowed file types)
+  structural check we can automate (no script: CONTRIBUTING.md § Allowed file types)
 
 ## Tasks
 
