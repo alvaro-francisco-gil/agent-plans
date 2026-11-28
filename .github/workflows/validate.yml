@@ -34,5 +34,8 @@ jobs:
           git ls-files -s | awk '$1 != "120000" { print $4 }' | grep -Ev '\.(md|txt|json|ya?ml|png|jpe?g|gif|webp|ico)$|(^|/)(LICENSE|\.gitignore|\.gitkeep)$' && { echo "::error::file type the plugin directory refuses (see above)"; exit 1; }
           for f in $(git ls-files); do [ -f "$f" ] && [ ! -L "$f" ] && [ "$(head -c2 "$f")" = '#!' ] && { echo "::error file=$f::starts with #!"; exit 1; }; done; true
 
+      - name: No tracked symlinks
+        run: "! git ls-files -s | grep ^120000"
+
       - name: Claude Code accepts the plugin and marketplace
         run: npm install -g @anthropic-ai/claude-code && claude plugin validate . --strict --profile directory

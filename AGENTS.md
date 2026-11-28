@@ -44,8 +44,9 @@ Renames go in the `renames` map in `.claude-plugin/marketplace.json`, which is
 ## Allowed file types
 
 **Every tracked file is Markdown, text, JSON, YAML or a PNG/JPEG/GIF/WebP/ICO image**
-(plus `LICENSE`, `.gitignore`, `.gitkeep` and the discovery symlinks), and **none starts
-with `#!`.** Anthropic's plugin directory unpacks the whole repo and refuses any other file
+(plus `LICENSE`, `.gitignore` and `.gitkeep`), **none starts with `#!`, and none is a
+symlink.** The directory refused agent-record 1.4.0 for its two tracked skill links
+(`LOCAL_CODE_NOT_READ`: "an install might not keep" a link). Anthropic's plugin directory unpacks the whole repo and refuses any other file
 — scripts, programs, package-manager config — from an organization it has not verified,
 which a personal account is not. Dev tooling counts. Never add a script, not even under
 `scripts/` or for CI only: put a check in `.github/workflows/validate.yml` as a step of a
@@ -69,7 +70,14 @@ Claude Code and Codex read `AGENTS.md` directly. Use Claude Code 2.1.281 or
 newer; if a parent/local Claude instruction file shadows it, select
 `claude-md-and-agents-md` in `/config`.
 
-Published skill sources stay in `skills/`. `.agents/skills` points to that
-directory and `.claude/skills` points to `.agents/skills`, so local discovery
-and every plugin manifest use the same files. Preserve Git symlinks when
-cloning on Windows. Do not put copied skills in either discovery directory.
+Published skill sources stay in `skills/`. For local discovery while working in
+this repo, `.agents/skills` points to that directory and `.claude/skills` points
+to `.agents/skills`. Both links are **untracked and gitignored**, because the
+plugin directory refuses a repo that tracks a symlink. A fresh clone has none;
+create them once:
+
+```bash
+mkdir -p .agents .claude && ln -s ../skills .agents/skills && ln -s ../.agents/skills .claude/skills
+```
+
+Do not put copied skills in either discovery directory, and never commit the links.
