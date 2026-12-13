@@ -119,6 +119,11 @@ instructions declare them. Don't create them speculatively.
 
 ## Conventions worth knowing before you adopt it
 
+- **v3.1 (3.1.0): decisions are maintained, not just written.** A second skill,
+  `maintaining-decisions`, gives every decision a `Summary` / `Binds` / `Recheck` block, a
+  generated `docs/decisions/_index.md`, a review step (the decisions a diff touches) and three
+  passes: recheck fired triggers, consolidate monthly, enforce prose-only rules with checks.
+
 - **v3 (3.0.0): one skill.** The separate `superpowers-plans-bridge` skill is gone; the
   main skill's "Plans written by other tools" section covers superpowers, plan mode and any
   other planning tool.

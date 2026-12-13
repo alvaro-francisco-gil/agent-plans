@@ -1,5 +1,8 @@
 # One metadata block; state is derived, not written
 
+**Summary:** plans carry one Priority/Gate/Next block; freshness is derived from git, walking past sweep commits, never hand-written
+**Binds:** skills/managing-plans-lifecycle/SKILL.md
+
 ## Context
 
 v1 asked for a hand-written `## Status` section with `Updated`, `Stage`, `Done`, `Next`,
