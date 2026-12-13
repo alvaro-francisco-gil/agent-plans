@@ -59,6 +59,20 @@ rule as the plans map. The skill ships the generator's contract, not a script pe
 - Pilot in the largest adopting repo first, then fold what
   worked back here and bump the plugin version.
 
+## Pilot results (2026-12-13)
+
+First run in the largest adopting repo, 60 decisions, one agent per 20 files writing the block
+and auditing each decision in the same read:
+- **Binds validation pays:** a generator that fails when a glob matches no tracked file kept
+  every block honest on the first pass.
+- **`--for <base>`** (decisions whose Binds match a diff) worked as a pre-push review input.
+- **Recheck dates were rarely right:** 0 of 60 triggers could be settled by time. Most are
+  events (an upstream ships, a threshold is crossed), so the recheck pass must read the
+  trigger text, not only a date.
+- **Consolidate found real rot:** about 10 decisions contradicted the code, ~15 had stale
+  paths or facts, 4 merge groups, 5 triggers had already fired.
+- **Enforce found ~35 prose-only rules**; one dependency deny-list closed five at once.
+
 ## Open questions
 
 - `Binds` as globs or as prose paths? Globs let a reviewer match a diff mechanically.
